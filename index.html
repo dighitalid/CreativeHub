@@ -662,6 +662,24 @@ body:has(#ed.uiHidden) #bnav{display:none}
 body:has(#ed.uiHidden) .dgPanel{display:none!important}
 #ed .props .pxBtn{position:sticky;top:0;margin:0 0 6px auto;display:none}
 @media (max-width:900px){#ed .props .pxBtn{display:grid}}
+/* ===== Menu Recycle (Integrasi Gemini API) ===== */
+#recSheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadeIn .3s var(--ease) backwards}
+#recSheet.hid{display:none!important}
+.recGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.recDrop{border:2px dashed var(--ln);border-radius:16px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer;overflow:hidden;position:relative;background:var(--bg);transition:border-color .25s}
+.recDrop:hover{border-color:var(--b)}
+.recDrop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.recDrop span{font-size:12px;font-weight:700;color:var(--ink)}
+.recDrop small{font-size:11px;color:var(--mut);margin-top:2px}
+.recArea{width:100%;padding:11px 12px;border-radius:14px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;resize:vertical;margin-bottom:10px}
+.recKeyRow{display:flex;gap:8px;margin-bottom:12px}
+.recKeyRow input{flex:1}
+.recOut{margin-top:14px;padding:14px;border-radius:18px;border:1px solid var(--ln);background:var(--bg)}
+.recOut img{width:100%;border-radius:12px;display:block;margin-bottom:10px}
+.recPromptBox{font-size:12px;color:var(--mut);background:var(--surface);padding:10px;border-radius:12px;border:1px solid var(--ln);line-height:1.5;margin-bottom:10px;white-space:pre-wrap}
+.recActs{display:flex;gap:8px;flex-wrap:wrap}
+.recActs button{flex:1;justify-content:center;display:flex;align-items:center;gap:6px;font-weight:700}
+@media (max-width:640px){.recGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -880,7 +898,27 @@ body:has(#ed.uiHidden) .dgPanel{display:none!important}
 <div id="exSheet" class="hid"><div class="tdPanel"><div class="dgBar"><span class="dgLogoImg" role="img" aria-label="DiGhital"></span></div><div class="tdHead"><div><h2>Ekspor desain</h2><small>Pilih format dan ukuran sesuai kebutuhanmu.</small></div><button id="exClose" class="tdIcon" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span class="exLbl">Format</span><div class="exSeg" id="exFmt"><button data-fmt="png" class="on">PNG</button><button data-fmt="jpg">JPG</button><button data-fmt="svg">SVG</button><button data-fmt="pdf">PDF</button></div><span class="exLbl">Ukuran (layar tajam)</span><div class="exSeg" id="exScale"><button data-sc="1" class="on">1×</button><button data-sc="2">2×</button><button data-sc="3">3×</button></div><small id="exDim" style="display:block;margin-top:6px;color:var(--mut)"></small><div id="exQGroup"><span class="exLbl">Kualitas gambar</span><div class="exSeg" id="exQ"><button data-q="0.6">Rendah</button><button data-q="0.8">Sedang</button><button data-q="0.95" class="on">Tinggi</button></div></div><button id="exGo" class="pri exGo">Ekspor</button><div id="exProg" class="exProg hid"><span></span></div></div></div>
 <div id="dgPanel" class="dgPanel hid"><video id="dgVideo" playsinline muted></video><div class="dgInfo"><b>DiGhi Space</b><small id="dgMsg">Arahkan tangan ke kanvas</small><ul class="dgTips"><li>Cubit (ibu jari dan telunjuk): pegang dan geser objek</li><li>Telapak tangan terbuka: batalkan pilihan</li></ul><button id="dgStop" class="brandBtn">Matikan</button></div></div><div id="prevSheet" class="hid"><div class="pvPanel"><div class="dgBar"><span class="dgLogoImg" role="img" aria-label="DiGhital"></span></div><div class="tdHead"><div><h2>Preview desain</h2><small>Lihat hasilmu seperti di layar HP</small></div><button id="pvClose" class="tdIcon" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pvTabs"><button data-pv="ig-feed" class="on">Instagram Feed · 4:5</button><button data-pv="ig-story">Instagram Story · 9:16</button><button data-pv="fb-post">Facebook Post · 1:1</button></div><div id="pvStage"></div><small id="pvHint" class="pvHint"></small></div></div>
 <div id="themePop" class="hid"><span class="dgMarkImg" title="Tema"></span><button class="tp" data-theme-set="dighital"><i style="background:linear-gradient(135deg,#2563EB,#8B5CF6)"></i>DiGhital</button><button class="tp" data-theme-set="siang"><i style="background:linear-gradient(135deg,#BAE6FD,#FDBA74)"></i>Mode Siang</button><button class="tp" data-theme-set="malam"><i style="background:linear-gradient(135deg,#0B1736,#4F8BFF)"></i>Mode Malam</button></div>
-<nav id="bnav"><button class="bn" data-nav="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Kembali</span></button><button class="bn" data-nav="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Riwayat</span></button><button class="bn" data-nav="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l2 2 3-3M3 13l2 2 3-3M3 20l2 2 3-3"/><path d="M12 6h9M12 13h9M12 20h9"/></svg><span>To-do</span></button><button class="bn" data-nav="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 10h18"/></svg><span>Keuangan</span></button><button class="bn" data-nav="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Link</span></button><button class="bn" data-nav="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 2-2c0-.6-.3-1-.3-1.5 0-1 .8-1.5 1.8-1.5H18a4 4 0 0 0 4-4c0-5-4.5-9-10-9z"/><circle cx="7.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="14.5" cy="7.5" r=".9" fill="currentColor"/></svg><span>Tema</span></button></nav>
+<div id="recSheet" class="hid">
+  <div class="tdPanel">
+    <div class="dgBar"><span class="dgLogoImg" role="img" aria-label="DiGhital"></span></div>
+    <div class="tdHead"><div><h2>Recycle AI</h2><small>Gabungkan desain referensi & identitas brand dengan Gemini.</small></div><button id="recClose" class="tdIcon" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="recKeyRow"><input id="recApiKey" type="password" placeholder="Tempel Gemini API Key (AIzaSy...)"><button id="recSaveKey" class="brandBtn" type="button">Simpan Key</button></div><div id="recKeyStatus" role="status" aria-live="polite" style="font-size:12px;margin:-6px 0 12px;text-align:center"></div>
+    <div class="recGrid">
+      <label class="recDrop" id="recRefBox"><span>1. Desain Referensi</span><small>Klik untuk unggah layout acuan</small><img id="recRefPrev" class="hid" alt=""><input type="file" id="recRefIn" accept="image/*" class="hid"></label>
+      <label class="recDrop" id="recBrandBox"><span>2. Desain Brand</span><small>Klik untuk unggah produk / logo</small><img id="recBrandPrev" class="hid" alt=""><input type="file" id="recBrandIn" accept="image/*" class="hid"></label>
+    </div>
+    <textarea id="recPrompt" class="recArea" rows="3" placeholder="3. Prompt keterangan: Misal, tiru komposisi & pencahayaan referensi, ganti produk utama dengan desain brand saya, tambahkan nuansa segar..."></textarea>
+    <label class="recDrop" id="recSkillBox" style="height:auto;min-height:86px;margin-bottom:10px">
+      <span>4. Tambahkan SKILL.md (opsional)</span>
+      <small id="recSkillName">Pilih file instruksi desain (.md atau .txt)</small>
+      <input type="file" id="recSkillIn" accept=".md,.txt,text/markdown,text/plain" class="hid">
+    </label>
+    <div class="finSeg" id="recRatio" style="margin-bottom:12px"><button data-rr="1:1" class="on">1:1 Feed</button><button data-rr="3:4">4:5 / 3:4</button><button data-rr="9:16">9:16 Story</button><button data-rr="16:9">16:9 Banner</button></div>
+    <button id="recGo" class="pri exGo" style="margin-top:0">Generate Desain Recycle</button><div id="recProg" class="exProg hid"><span></span></div><div id="recStatus" style="font-size:12px;color:var(--b);font-weight:600;margin-top:8px;text-align:center"></div>
+    <div id="recResult" class="recOut hid"><img id="recOutImg" class="hid" alt="Hasil Recycle"><div id="recOutPrompt" class="recPromptBox"></div><div class="recActs"><button id="recToCanvas" class="pri hid">Masukkan ke Kanvas</button><button id="recCopyPrompt">Salin Prompt</button></div></div>
+  </div>
+</div>
+<nav id="bnav"><button class="bn" data-nav="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Kembali</span></button><button class="bn" data-nav="hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span>Riwayat</span></button><button class="bn" data-nav="todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l2 2 3-3M3 13l2 2 3-3M3 20l2 2 3-3"/><path d="M12 6h9M12 13h9M12 20h9"/></svg><span>To-do</span></button><button class="bn" data-nav="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 10h18"/></svg><span>Keuangan</span></button><button class="bn" data-nav="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span>Link</span></button><button class="bn" data-nav="recycle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg><span>Recycle</span></button><button class="bn" data-nav="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20 2 2 0 0 0 2-2c0-.6-.3-1-.3-1.5 0-1 .8-1.5 1.8-1.5H18a4 4 0 0 0 4-4c0-5-4.5-9-10-9z"/><circle cx="7.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="9.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="14.5" cy="7.5" r=".9" fill="currentColor"/></svg><span>Tema</span></button></nav>
 <script>
 const $ = id => document.getElementById(id);
 let lastSelObj = null;
@@ -2952,7 +2990,193 @@ $('scapeList').addEventListener('dblclick', e => {
   scapeOpen(a.closest('.scCard').dataset.id);
 });
 // Reset harian otomatis saat pergantian hari (tanpa perlu reload)
+// ===== Fitur Recycle: Integrasi Gemini API (Multimodal + Image Generation) =====
+const REC_KEY = 'dghCH_gemini_key';
+let recRefData = null, recBrandData = null, recRatio = '1:1', recGenUrl = null, recSkillText = '';
+
+$('recApiKey').value = (() => { try { return localStorage.getItem(REC_KEY) || ''; } catch (e) { return ''; } })();
+$('recSaveKey').onclick = e => {
+  e.preventDefault();
+  const k = $('recApiKey').value.trim();
+  const status = $('recKeyStatus');
+  if (!k) { status.textContent = 'Masukkan API Key terlebih dahulu.'; status.style.color = '#dc2626'; return; }
+  try {
+    localStorage.setItem(REC_KEY, k);
+    status.textContent = 'API Key tersimpan di browser ini.';
+    status.style.color = '#15803d';
+    toast('Gemini API Key tersimpan di perangkat');
+  } catch (err) {
+    status.textContent = 'Tidak bisa menyimpan key di browser. Coba buka file lewat localhost atau periksa izin penyimpanan browser.';
+    status.style.color = '#dc2626';
+    console.error('Gagal menyimpan Gemini API Key:', err);
+  }
+};
+
+function readRecImg(file, target) {
+  if (!file || !file.type.startsWith('image/')) return;
+  const r = new FileReader();
+  r.onload = () => {
+    // Kompresi ringan agar cepat dikirim ke Gemini API
+    const img = new Image();
+    img.onload = () => {
+      const max = 1024, sc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const dataUrl = c.toDataURL('image/jpeg', 0.85);
+      const payload = { mimeType: 'image/jpeg', data: dataUrl.split(',')[1] };
+      if (target === 'ref') {
+        recRefData = payload;
+        $('recRefPrev').src = dataUrl; $('recRefPrev').classList.remove('hid');
+      } else {
+        recBrandData = payload;
+        $('recBrandPrev').src = dataUrl; $('recBrandPrev').classList.remove('hid');
+      }
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+
+$('recRefIn').onchange = e => readRecImg(e.target.files[0], 'ref');
+$(''recBrandIn'').onchange = e => readRecImg(e.target.files[0], ''brand'');
+$('recSkillIn').onchange = e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const label = $('recSkillName');
+  if (!/\.(md|txt)$/i.test(file.name)) { label.textContent = 'Pilih file .md atau .txt'; e.target.value = ''; recSkillText = ''; return; }
+  if (file.size > 50000) { label.textContent = 'File terlalu besar (maksimal 50 KB)'; e.target.value = ''; recSkillText = ''; return; }
+  const reader = new FileReader();
+  reader.onload = () => { recSkillText = String(reader.result || '').slice(0, 20000); label.textContent = file.name + ' — instruksi siap digunakan'; };
+  reader.onerror = () => { recSkillText = ''; label.textContent = 'File tidak dapat dibaca. Coba pilih ulang.'; };
+  reader.readAsText(file);
+};
+
+function openRecycle() {
+  closeOthers('recycle');
+  $('recSheet').classList.remove('hid');
+  setNav('recycle');
+}
+function closeRecycle() {
+  $('recSheet').classList.add('hid');
+  setNav(null);
+}
+
+$('recClose').onclick = closeRecycle;
+$('recSheet').addEventListener('click', e => {
+  if (e.target === $('recSheet')) return closeRecycle();
+  const rr = e.target.closest('[data-rr]');
+  if (rr) {
+    recRatio = rr.dataset.rr;
+    document.querySelectorAll('#recRatio [data-rr]').forEach(b => b.classList.toggle('on', b.dataset.rr === recRatio));
+  }
+});
+
+// Hubungkan tombol Recycle di bottom nav (#bnav)
+$('bnav').addEventListener('click', e => {
+  const b = e.target.closest('[data-nav="recycle"]');
+  if (!b) return;
+  if (!$('recSheet').classList.contains('hid')) return closeRecycle();
+  openRecycle();
+});
+
+$('recGo').onclick = async () => {
+  const apiKey = $('recApiKey').value.trim();
+  if (!apiKey) return toast('Isi Gemini API Key terlebih dahulu');
+  if (!recRefData || !recBrandData) return toast('Unggah Desain Referensi dan Desain Brand dulu');
+
+  const userPrompt = $('recPrompt').value.trim();
+  const btn = $('recGo'), prog = $('recProg'), st = $('recStatus');
+  btn.disabled = true; btn.textContent = 'Memproses dengan Gemini...';
+  prog.classList.remove('hid');
+  $('recResult').classList.add('hid');
+  $('recOutImg').classList.add('hid');
+  $('recToCanvas').classList.add('hid');
+  recGenUrl = null;
+
+  try {
+    // TAHAP 1: Analisis 2 gambar menggunakan Gemini 2.5 Flash
+    st.textContent = 'Tahap 1/2: Gemini menganalisis referensi & identitas brand...';
+    const sysPrompt = `Kamu adalah Senior Graphic Designer & Art Director.
+Tugasmu adalah menggabungkan DUA gambar input menjadi satu deskripsi prompt image generation dalam Bahasa Inggris yang sangat detail dan komersial:
+- GAMBAR 1 adalah DESAIN REFERENSI: Tiru komposisi layout, angle kamera, pencahayaan, kedalaman ruang, dan gaya visualnya.
+- GAMBAR 2 adalah DESAIN BRAND: Ekstrak identitas produk/objek utama, warna dominan, tipografi, dan nuansa merek dari gambar ini untuk menggantikan elemen utama pada Gambar 1.
+- INSTRUKSI TAMBAHAN USER: "${userPrompt || ''Gabungkan secara harmonis dan profesional''}"
+- INSTRUKSI DARI FILE SKILL.md (jika diunggah):
+${recSkillText || 'Tidak ada file skill yang diunggah.'}
+
+Keluarkan HANYA teks prompt Bahasa Inggris tanpa pengantar, tanpa tanda kutip, dan tanpa penjelasan tambahan.`;
+
+    const res1 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { text: sysPrompt },
+            { inline_data: { mime_type: recRefData.mimeType, data: recRefData.data } },
+            { inline_data: { mime_type: recBrandData.mimeType, data: recBrandData.data } }
+          ]
+        }]
+      })
+    });
+
+    const data1 = await res1.json();
+    if (!res1.ok) throw new Error(data1.error?.message || 'Gagal terhubung ke Gemini API');
+    const engineeredPrompt = data1.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+    if (!engineeredPrompt) throw new Error('Gemini tidak mengembalikan deskripsi prompt.');
+
+    $('recOutPrompt').textContent = engineeredPrompt;
+    $('recResult').classList.remove('hid');
+
+    // TAHAP 2: Generate Gambar Baru dengan Imagen 3
+    st.textContent = 'Tahap 2/2: Membuat gambar baru...';
+    const res2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        instances: [{ prompt: engineeredPrompt }],
+        parameters: { sampleCount: 1, aspectRatio: recRatio }
+      })
+    });
+
+    const data2 = await res2.json();
+    const b64 = data2.predictions?.[0]?.bytesBase64Encoded;
+    if (res2.ok && b64) {
+      recGenUrl = 'data:image/png;base64,' + b64;
+      $('recOutImg').src = recGenUrl;
+      $('recOutImg').classList.remove('hid');
+      $('recToCanvas').classList.remove('hid');
+      st.textContent = 'Selesai! Desain Recycle berhasil dibuat.';
+    } else {
+      st.textContent = 'Konsep prompt selesai diracik (Imagen 3 membutuhkan billing aktif pada API Key).';
+    }
+  } catch (err) {
+    st.textContent = 'Error: ' + err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = 'Generate Desain Recycle';
+    prog.classList.add('hid');
+  }
+};
+
+$('recCopyPrompt').onclick = () => {
+  const txt = $('recOutPrompt').textContent;
+  if (navigator.clipboard && txt) navigator.clipboard.writeText(txt).then(() => toast('Prompt disalin'));
+};
+
+$('recToCanvas').onclick = () => {
+  if (!recGenUrl) return;
+  closeRecycle();
+  if (!cur) openNew(1080, 1350, 'Recycle Design');
+  setTimeout(() => addImage(recGenUrl), 150);
+  toast('Hasil Recycle ditambahkan ke kanvas!');
+};
 setInterval(() => { if (todayKey() !== lastDay) { lastDay = todayKey(); renderTodo(); } }, 30000);
 </script>
 </body>
 </html>
+
+
+
+
+
